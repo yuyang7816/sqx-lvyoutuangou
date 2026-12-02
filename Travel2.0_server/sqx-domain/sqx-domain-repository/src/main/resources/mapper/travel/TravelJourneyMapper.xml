@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.domain.repository.mapper.travel.TravelJourneyMapper">
+
+    <resultMap id="BaseResultMap" type="com.sqx.domain.repository.entity.travel.TravelJourney">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="baseInfoId" column="base_info_id" jdbcType="BIGINT"/>
+            <result property="timePeriodId" column="time_period_id" jdbcType="BIGINT"/>
+            <result property="journey" column="journey" jdbcType="VARCHAR"/>
+            <result property="scenicSpot" column="scenic_spot" jdbcType="VARCHAR"/>
+            <result property="scenicSpotImg" column="scenic_spot_img" jdbcType="VARCHAR"/>
+            <result property="forenoon" column="forenoon" jdbcType="VARCHAR"/>
+            <result property="forenoonImg" column="forenoon_img" jdbcType="VARCHAR"/>
+            <result property="afternoon" column="afternoon" jdbcType="VARCHAR"/>
+            <result property="afternoonImg" column="afternoon_img" jdbcType="VARCHAR"/>
+            <result property="tips" column="tips" jdbcType="VARCHAR"/>
+            <result property="repast" column="repast" jdbcType="VARCHAR"/>
+            <result property="hotel" column="hotel" jdbcType="VARCHAR"/>
+            <result property="transportation" column="transportation" jdbcType="VARCHAR"/>
+            <result property="repastExpenseDesc" column="repast_expense_desc" jdbcType="VARCHAR"/>
+            <result property="hotelExpenseDesc" column="hotel_expense_desc" jdbcType="VARCHAR"/>
+            <result property="transportationExpenseDesc" column="transportation_expense_desc" jdbcType="VARCHAR"/>
+            <result property="ticket" column="ticket" jdbcType="VARCHAR"/>
+            <result property="expenseExclude" column="expense_exclude" jdbcType="VARCHAR"/>
+            <result property="note" column="note" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,base_info_id,time_period_id,
+        journey,scenic_spot,scenic_spot_img,
+        forenoon,forenoon_img,afternoon,
+        afternoon_img,tips,repast,
+        hotel,transportation,repast_expense_desc,
+        hotel_expense_desc,transportation_expense_desc,ticket,
+        expense_exclude,note
+    </sql>
+</mapper>

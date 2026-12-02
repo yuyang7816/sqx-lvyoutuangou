@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.travel.referral.withdraw.db.mapper.WithdrawRecordMapper">
+
+    <select id="pageInfo" resultType="com.sqx.travel.referral.withdraw.domain.entity.WithdrawRecord">
+        SELECT
+            wr.*
+        FROM
+            withdraw_record wr
+        LEFT JOIN tb_user u ON wr.user_id = u.user_id
+        <where>
+            <if test="param.userId != null">
+                and wr.user_id = #{param.userId}
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name like concat('%', #{param.userName} ,'%')
+            </if>
+            <if test="param.phone != null and param.phone != ''">
+                and u.phone like concat('%', #{param.phone} ,'%')
+            </if>
+            <if test="param.status != null">
+                and wr.status = #{param.status}
+            </if>
+            <if test="param.accountType != null">
+                and wr.account_type = #{param.accountType}
+            </if>
+            <if test="param.startTime != null and param.endTime != null">
+                and wr.create_time between #{param.startTime} and #{param.endTime}
+            </if>
+        </where>
+        ORDER BY wr.create_time DESC
+    </select>
+</mapper>

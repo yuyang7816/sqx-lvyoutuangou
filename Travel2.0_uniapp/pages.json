@@ -1,0 +1,824 @@
+{
+	"easycom": {
+		"autoscan": true,
+		// 注意一定要放在custom里，否则无效，https://ask.dcloud.net.cn/question/131175
+		"custom": {
+			"^u--(.*)": "@/uni_modules/uview-plus/components/u-$1/u-$1.vue",
+			"^up-(.*)": "@/uni_modules/uview-plus/components/u-$1/u-$1.vue",
+			"^u-([^-].*)": "@/uni_modules/uview-plus/components/u-$1/u-$1.vue"
+		}
+	},
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "首页",
+				"navigationBarBackgroundColor": "#aae2ff",
+				"navigationBarTextStyle": "white",
+				"enablePullDownRefresh": true
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}, {
+			"path": "pages/index/citys/mddCitys",
+			"style": {
+				"navigationBarTitleText": "选择目的地"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}, {
+			"path": "pages/index/search",
+			"style": {
+				"navigationBarTitleText": "搜索"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}, {
+			"path": "pages/index/citys/citys",
+			"style": {
+				"navigationBarTitleText": "选择城市"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}, {
+			"path": "pages/index/categoryPositon",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": true
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}, {
+			"path": "pages/index/category",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": true
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}, {
+			"path": "pages/outboundTravel/category",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": true
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}, {
+			"path": "pages/destination/commentList",
+			"style": {
+				"navigationBarTitleText": "全部评论"
+				// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		},
+		{
+			"path": "pages/my/index",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "pages/my/userInfo",
+			"style": {
+				"navigationBarTitleText": "个人资料"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		}, {
+			"path": "pages/my/invitationUser",
+			"style": {
+				"navigationBarTitleText": "邀请好友"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+			}
+		},
+		{
+			"path": "pages/destination/index",
+			"style": {
+				"navigationBarTitleText": "目的地",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "pages/destination/destinationDet",
+			"style": {
+				"navigationBarTitleText": "动态详情"
+					// #ifdef H5
+					,
+				"navigationStyle": "custom"
+				// #endif 
+				// "enablePullDownRefresh": true,
+				// "navigationStyle": "custom"
+			}
+		}, {
+			"path": "pages/outboundTravel/index",
+			"style": {
+				"navigationBarTitleText": "出境游",
+				// "enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/webView/webView",
+			"style": {
+				"navigationBarTitleText": ""
+			}
+		}, {
+			"path": "pages/public/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "pages/public/loginphone",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "pages/public/register",
+			"style": {
+				"navigationBarTitleText": "注册",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "pages/public/forgetPwd",
+			"style": {
+				"navigationBarTitleText": "忘记密码",
+				"navigationStyle": "custom"
+			}
+		}
+	],
+	"subPackages": [{
+			"root": "subpackage",
+			"pages": [{
+				"path": "signin/pintsDetail",
+				"style": {
+					"navigationBarTitleText": "积分明细"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "business/bussinessOrderList",
+				"style": {
+					"navigationBarTitleText": "订单列表"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "business/addTimeAndXcInfo",
+				"style": {
+					"navigationBarTitleText": "团游发布"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "business/bussinessOrderInfo",
+				"style": {
+					"navigationBarTitleText": "订单详情"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "business/payFb",
+				"style": {
+					"navigationBarTitleText": "获取次数"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "business/fbDetail",
+				"style": {
+					"navigationBarTitleText": "次数明细",
+					"navigationStyle": "custom"
+				}
+			}, {
+				"path": "business/tyreleaseInfo",
+				"style": {
+					"navigationBarTitleText": "团游详情",
+					"navigationStyle": "custom"
+				}
+			}, {
+				"path": "business/tyreleaseInfoTy",
+				"style": {
+					"navigationBarTitleText": "团游详情"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "activity/evaluate",
+				"style": {
+					"navigationBarTitleText": "评价",
+					"navigationStyle": "custom"
+				}
+			}, {
+				"path": "activity/activityDet",
+				"style": {
+					"navigationBarTitleText": "活动详情",
+					"navigationStyle": "custom"
+				}
+			}, {
+				"path": "destination/destinationdet",
+				"style": {
+					"navigationBarTitleText": "活动详情",
+					"navigationStyle": "custom"
+				}
+			}, {
+				"path": "business/index",
+				"style": {
+					"navigationBarTitleText": "企业主页"
+					// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "business/businessCenter",
+				"style": {
+					"navigationBarTitleText": "企业中心"
+					// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "business/businessCenterBase",
+				"style": {
+					"navigationBarTitleText": "全部团游"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "business/tyrelease",
+				"style": {
+					"navigationBarTitleText": "团游发布"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "business/depositBond",
+				"style": {
+					"navigationBarTitleText": "保证金"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "business/sacnCode",
+				"style": {
+					"navigationBarTitleText": "核销"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "business/tyreleasetj",
+				"style": {
+					"navigationBarTitleText": "团游发布"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "destination/releaseDes",
+				"style": {
+					"navigationBarTitleText": "发布动态"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+					// "navigationStyle": "custom"
+				}
+			}, {
+				"path": "signin/index",
+				"style": {
+					"navigationBarTitleText": "签到中心",
+					"navigationStyle": "custom"
+				}
+			}, {
+				"path": "activity/customized",
+				"style": {
+					"navigationBarTitleText": "团队定制",
+					"navigationStyle": "custom"
+				}
+			}, {
+				"path": "activity/signup",
+				"style": {
+					"navigationBarTitleText": "组团报名"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "shop/index",
+				"style": {
+					"navigationBarTitleText": "好物馆"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "order/index",
+				"style": {
+					"navigationBarTitleText": "全部订单"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "order/orderpay",
+				"style": {
+					"navigationBarTitleText": "订单详情",
+					"navigationStyle": "custom"
+				}
+			}, {
+				"path": "order/orderuse",
+				"style": {
+					"navigationBarTitleText": "订单详情"
+					// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "destination/dynamicPage",
+				"style": {
+					"navigationBarTitleText": "目的地",
+					"navigationStyle": "custom"
+				}
+			}]
+		}, {
+			"root": "my",
+			"pages": [{
+					"path": "wallet/depositBondList",
+					"style": {
+						"navigationBarTitleText": "保证金明细"
+					}
+				}, {
+					"path": "setting/index",
+					"style": {
+						"navigationBarTitleText": "设置中心"
+					}
+				}, {
+					"path": "wallet/mywallet",
+					"style": {
+						"navigationBarTitleText": "我的钱包",
+						"navigationStyle": "custom"
+					}
+				}, {
+					"path": "wallet/wallet",
+					"style": {
+						"navigationBarTitleText": "我的钱包"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "feedbackIndex/feedbackIndex",
+					"style": {
+						"navigationBarTitleText": "帮助中心"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "feedbackIndex/helpDetail",
+					"style": {
+						"navigationBarTitleText": ""
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "feedback/index",
+					"style": {
+						"navigationBarTitleText": "意见反馈"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "wallet/zhifubao",
+					"style": {
+						"navigationBarTitleText": "提现账号"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "wallet/mymoneydetail",
+					"style": {
+						"navigationBarTitleText": "资金明细"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "wallet/cashList",
+					"style": {
+						"navigationBarTitleText": "提现记录"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "wallet/recharge",
+					"style": {
+						"navigationBarTitleText": "充值"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "vip/index",
+					"style": {
+						"navigationBarTitleText": "开通会员"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "followfanssc/myDestination",
+					"style": {
+						"navigationBarTitleText": "我的动态"
+						// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "followfanssc/follow",
+					"style": {
+						"navigationBarTitleText": "我的关注",
+						"navigationStyle": "custom"
+					}
+				}, {
+					"path": "followfanssc/fans",
+					"style": {
+						"navigationBarTitleText": "我的粉丝",
+						"navigationStyle": "custom"
+					}
+				}, {
+					"path": "followfanssc/collect",
+					"style": {
+						"navigationBarTitleText": "我的收藏",
+						"navigationStyle": "custom"
+					}
+				}, {
+					"path": "followfanssc/userHome",
+					"style": {
+						"navigationBarTitleText": "个人主页",
+						"navigationStyle": "custom"
+					}
+				}, {
+					"path": "apply/index",
+					"style": {
+						"navigationBarTitleText": "申请领队",
+						"navigationStyle": "custom"
+					}
+				}, {
+					"path": "team/team",
+					"style": {
+						"navigationBarTitleText": "推广中心"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "team/earnings",
+					"style": {
+						"navigationBarTitleText": "我的收益"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "pages/zysc/index/search",
+					"style": {
+						"navigationBarTitleText": "搜索"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "pages/zysc/index/commoditydetail",
+					"style": {
+						"navigationBarTitleText": "商品详情"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "pages/zysc/index/pinglunList",
+					"style": {
+						"navigationBarTitleText": "全部评论"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "pages/zysc/index/commodityList",
+					"style": {
+						"navigationBarTitleText": "商品列表",
+						"enablePullDownRefresh": true
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "pages/zysc/my/myList",
+					"style": {
+						"navigationBarTitleText": "我的订单",
+						"enablePullDownRefresh": true
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "pages/zysc/member/orderdetail",
+					"style": {
+						"navigationBarTitleText": "订单详情",
+						"enablePullDownRefresh": true
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "pages/zysc/my/pinglun",
+					"style": {
+						"navigationBarTitleText": "发布评论",
+						"enablePullDownRefresh": true
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "pages/zysc/my/payment",
+					"style": {
+						"navigationBarTitleText": "支付订单"
+						// "enablePullDownRefresh": true
+					}
+				}, {
+					"path": "pages/zysc/my/myaddress",
+					"style": {
+						"navigationBarTitleText": "收货地址"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "pages/zysc/my/EditAddress",
+					"style": {
+						"navigationBarTitleText": "添加地址"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "pages/zysc/member/order",
+					"style": {
+						"navigationBarTitleText": "确认订单"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				},
+				{
+					"path": "pages/zysc/categray/category",
+					"style": {
+						"navigationBarTitleText": "商品分类"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				},
+				{
+					"path": "pages/zysc/categray/search",
+					"style": {
+						"navigationBarTitleText": "搜索",
+						"enablePullDownRefresh": true
+					}
+				}, {
+					"path": "pages/zysc/shopcar/shopcar",
+					"style": {
+						"navigationBarTitleText": "购物车",
+						"enablePullDownRefresh": true
+					}
+				}, {
+					"path": "ticket/ticket",
+					"style": {
+						"navigationBarTitleText": "优惠券"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "ticket/myList",
+					"style": {
+						"navigationBarTitleText": "优惠券"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "msg/index",
+					"style": {
+						"navigationBarTitleText": "消息中心"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}, {
+					"path": "msg/msgChat",
+					"style": {
+						"navigationBarTitleText": "消息中心"
+							// #ifdef H5
+							,
+						"navigationStyle": "custom"
+						// #endif 
+					}
+				}
+			]
+		},
+		{
+			"root": "settingViews",
+			"pages": [{
+				"path": "about",
+				"style": {
+					"navigationBarTitleText": "关于我们"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "setting",
+				"style": {
+					"navigationBarTitleText": "设置中心" // #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "cancelAgreement",
+				"style": {
+					"navigationBarTitleText": "用户注销协议" // #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "logOff",
+				"style": {
+					"navigationBarTitleText": "注销账号" // #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "privacyPolicy",
+				"style": {
+					"navigationBarTitleText": "隐私政策" // #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "upPwd",
+				"style": {
+					"navigationBarTitleText": "修改密码" // #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "userAgreement",
+				"style": {
+					"navigationBarTitleText": "用户服务协议" // #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "vipAgreement",
+				"style": {
+					"navigationBarTitleText": "会员开通协议" // #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}, {
+				"path": "kefu",
+				"style": {
+					"navigationBarTitleText": "联系客服"
+						// #ifdef H5
+						,
+					"navigationStyle": "custom"
+					// #endif 
+				}
+			}]
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "旅游",
+		"navigationBarBackgroundColor": "#ffffff",
+		"backgroundColor": "#ffffff"
+	},
+	"tabBar": {
+		"color": "#333333",
+		"selectedColor": "#4CB6FF",
+		"backgroundColor": "#FFFFFF",
+		"borderStyle": "white",
+		"list": [{
+			"pagePath": "pages/index/index",
+			"iconPath": "static/tabbar/index.png",
+			"selectedIconPath": "static/tabbar/index_.png",
+			"text": "首页"
+		}, {
+			"pagePath": "pages/destination/index",
+			"iconPath": "static/tabbar/msg.png",
+			"selectedIconPath": "static/tabbar/msg_.png",
+			"text": "目的地"
+		}, {
+			"pagePath": "pages/outboundTravel/index",
+			"iconPath": "static/tabbar/mdd.png",
+			"selectedIconPath": "static/tabbar/mdd_.png",
+			"text": "出境游"
+		}, {
+			"pagePath": "pages/my/index",
+			"iconPath": "static/tabbar/my.png",
+			"selectedIconPath": "static/tabbar/my_.png",
+			"text": "我的"
+		}]
+	},
+	"uniIdRouter": {}
+}

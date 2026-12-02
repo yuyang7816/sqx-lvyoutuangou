@@ -1,0 +1,39 @@
+package com.sqx.travel.referral.withdraw.domain.bo;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.sqx.common.core.domain.PageParam;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import java.time.LocalDateTime;
+
+/**
+ * @author 西安省钱兄网络科技有限公司
+ * @since 2025-08-05 10:10:32
+ */
+@EqualsAndHashCode(callSuper = true)
+@Data
+public class WithdrawRecordPageBo extends PageParam {
+
+    @Schema(description = "用户id")
+    private Long userId;
+
+    @Schema(description = "用户名称")
+    private String userName;
+
+    @Schema(description = "手机号")
+    private String phone;
+
+    @Schema(description = "状态 1发起提现 2提现成功 3拒绝提现")
+    private Integer status;
+
+    @Schema(description = "提现账户 1微信 2支付宝")
+    private Integer accountType;
+
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime startTime;
+
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime endTime;
+}

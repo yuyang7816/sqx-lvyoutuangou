@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.travel.deposit.db.mapper.DepositTransactionMapper">
+
+    <select id="pageInfo" resultType="com.sqx.travel.deposit.domain.vo.DepositTransactionVo">
+        SELECT
+            dt.*,
+            u.user_name,
+            u.avatar,
+            u.phone,
+            u.age
+        FROM
+            deposit_transaction dt
+        LEFT JOIN tb_user u ON dt.user_id = u.user_id
+        <where>
+            <if test="param.userId != null">
+                and dt.user_id = #{param.userId}
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name like concat('%', #{param.userName} ,'%')
+            </if>
+            <if test="param.phone != null and param.phone != ''">
+                and u.phone like concat('%', #{param.phone} ,'%')
+            </if>
+            <if test="param.direction != null">
+                and dt.direction = #{param.direction}
+            </if>
+        </where>
+        ORDER BY dt.create_time DESC
+    </select>
+</mapper>

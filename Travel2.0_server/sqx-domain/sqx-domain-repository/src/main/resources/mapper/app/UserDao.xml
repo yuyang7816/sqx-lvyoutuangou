@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sqx.domain.repository.mapper.app.UserDao">
+    <update id="incrPoints">
+        UPDATE tb_user
+        SET points = points + #{points}
+        WHERE
+            user_id = #{userId}
+    </update>
+
+    <update id="decrPoints">
+        UPDATE tb_user
+        SET points = points - #{points}
+        WHERE
+            user_id = #{userId}
+    </update>
+    <update id="incrPublicNum">
+        UPDATE tb_user
+        SET publish_num = publish_num + #{num}
+        WHERE
+            user_id = #{userId}
+    </update>
+    <update id="decrPublicNum">
+        UPDATE tb_user
+        SET publish_num = publish_num - #{num}
+        WHERE
+            user_id = #{userId}
+    </update>
+
+    <update id="incrDeposit">
+        UPDATE tb_user SET deposit = deposit + #{amount} WHERE user_id = #{userId}
+    </update>
+
+    <update id="decrDeposit">
+        UPDATE tb_user SET deposit = deposit - #{amount} WHERE user_id = #{userId}
+    </update>
+
+    <select id="selectUserPage" resultType="com.sqx.domain.repository.entity.app.UserEntity">
+        select u.*,m.money from tb_user u
+        left join user_money m on m.user_id=u.user_id
+
+        where 1=1
+        <if test="userEntity.sex!=null">
+            and u.sex=#{userEntity.sex}
+        </if>
+        <if test="userEntity.platform!=null and userEntity.platform!=''">
+            and u.platform=#{userEntity.platform}
+        </if>
+        <if test="userEntity.sysPhone!=null and userEntity.sysPhone!=''">
+            and u.sys_phone=#{userEntity.sysPhone}
+        </if>
+        <if test="userEntity.phone!=null and userEntity.phone!=''">
+            and u.phone like concat("%",#{userEntity.phone},"%")
+        </if>
+        <if test="userEntity.status!=null">
+            and u.status=#{userEntity.status}
+        </if>
+        <if test="userEntity.isVip!=null">
+            and u.is_vip=#{userEntity.isVip}
+        </if>
+        <if test="startTime!=null and startTime!=''">
+            and date_format(u.create_time,'%Y-%m-%d')>=date_format(#{startTime},'%Y-%m-%d')
+        </if>
+        <if test="endTime!=null and endTime!=''">
+            and date_format(u.create_time,'%Y-%m-%d')&lt;=date_format(#{endTime},'%Y-%m-%d')
+        </if>
+        <if test="userEntity.userName!=null and userEntity.userName!=''">
+            and u.user_name like concat('%',#{userEntity.userName},'%')
+        </if>
+
+        order by u.create_time desc
+    </select>
+
+
+    <select id="queryInviterCount" resultType="int">
+        select count(*)
+        from tb_user
+        where inviter_code = #{inviterCode}
+    </select>
+    <select id="queryUserCount" resultType="int">
+        select count(*)from tb_user where 1=1
+        <if test="type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+
+    </select>
+    <select id="queryPayMoney" resultType="Double">
+        select ifnull(sum(money),0) from pay_details where `state`=1
+        <if test="type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+
+
+    <select id="userMessage" resultType="int">
+        select count(*) from tb_user t where 1=1
+        and is_vip = 1
+        <if test="type==1">
+            and date_format(t.create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type==2">
+            and date_format(t.create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type==3">
+            and date_format(t.create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+
+    <select id="selectUserByUserId" resultType="com.sqx.domain.repository.entity.app.UserEntity">
+        select *
+        from tb_user
+        where user_id = #{userId}
+    </select>
+    <select id="getUserIncomeList" resultType="java.util.HashMap">
+        select u.user_name as userName,
+        u.avatar as avatar,
+        u.user_id as userId,
+        (SELECT IFNULL(SUM(money),0) FROM `user_money_details` m WHERE m.relation_id = u.user_id
+        <if test="type==1">
+            AND m.user_level = 1
+        </if>
+        <if test="type==2">
+            AND m.user_level = 2
+        </if>
+        )AS money
+        FROM
+        tb_user u,
+        tb_user ua
+        WHERE 1 = 1
+        <if test="type==1">
+            and u.inviter_code = ua.invitation_code
+        </if>
+        <if test="type==2">
+            and u.inviter_inviter_code = ua.invitation_code
+        </if>
+        and ua.user_id = #{userId}
+        order by money desc
+    </select>
+    <select id="getTopicSignByContestId" resultType="com.sqx.domain.repository.entity.app.UserEntity">
+        select u.*
+        from topic_contest_sign tcs,
+             tb_user u
+        where tcs.user_id = u.user_id
+          and tcs.contest_id = #{contestId}
+          and tcs.status = #{status}
+        order by tcs.sign_time desc
+    </select>
+
+
+
+</mapper>

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.domain.repository.mapper.travel.TravelBaseInfoMapper">
+    <update id="incrView">
+        update travel_base_info set views = views + #{num} where id = #{baseInfoId}
+    </update>
+
+    <select id="getIdsByUserId" resultType="java.lang.Long">
+        SELECT
+            id
+        FROM
+            travel_base_info
+        WHERE
+            publisher_id = #{userId}
+    </select>
+
+    <select id="overseaPremium" resultType="com.sqx.domain.repository.domain.travel.TravelBaseInfoVo">
+        SELECT
+            tbi.*
+        FROM
+            travel_base_info tbi
+        WHERE
+            tbi.city_type = 2
+          AND tbi.choiceness = 1
+          and tbi.status = 1
+        ORDER BY
+            tbi.create_time DESC
+    </select>
+
+    <select id="topRate" resultType="com.sqx.domain.repository.domain.travel.TravelBaseInfoVo">
+        SELECT
+            tbi.*,
+            AVG(c.star_num) AS avg_star
+        FROM
+            travel_base_info tbi
+        LEFT JOIN `comment` c ON tbi.id = c.target_id
+        AND c.target_type = 2 and c.deleted = 0
+        WHERE
+            tbi.status = 1
+        GROUP BY
+            tbi.id
+        ORDER BY
+            avg_star DESC
+    </select>
+
+    <select id="visaExempt" resultType="com.sqx.domain.repository.domain.travel.TravelBaseInfoVo">
+        SELECT
+            tbi.*
+        FROM
+            travel_base_info tbi
+        WHERE
+            tbi.city_type = 2
+          AND tbi.visa_exempt = 1
+          and tbi.status = 1
+        ORDER BY
+            tbi.create_time DESC
+    </select>
+
+    <select id="latest" resultType="com.sqx.domain.repository.domain.travel.TravelBaseInfoVo">
+        SELECT
+            tbi.*
+        FROM
+            travel_base_info tbi
+        WHERE
+            tbi.status = 1
+        ORDER BY
+            tbi.create_time DESC
+    </select>
+
+    <select id="domestic" resultType="com.sqx.domain.repository.domain.travel.TravelBaseInfoVo">
+        SELECT
+            tbi.*
+        FROM
+            travel_base_info tbi
+        WHERE
+            tbi.city_type = 1
+          AND choiceness = 1
+        ORDER BY
+            tbi.create_time DESC
+    </select>
+
+    <select id="hot" resultType="com.sqx.domain.repository.domain.travel.TravelBaseInfoVo">
+        SELECT
+            tbi.*
+        FROM
+            travel_base_info tbi
+        WHERE
+          tbi.status = 1
+        ORDER BY
+            tbi.views DESC
+    </select>
+
+    <select id="oversea" resultType="com.sqx.domain.repository.domain.travel.TravelBaseInfoVo">
+        SELECT
+            tbi.*
+        FROM
+            travel_base_info tbi
+        WHERE
+            tbi.city_type = 2
+        AND tbi.status = 1
+        ORDER BY
+            tbi.create_time DESC
+    </select>
+
+    <select id="overseaType" resultType="com.sqx.domain.repository.domain.travel.TravelBaseInfoVo">
+        SELECT
+            tbi.*
+        FROM
+            travel_base_info tbi
+        WHERE
+            tbi.city_type = 2
+        AND tbi.status = 1
+            <if test="type != null">
+                and tbi.type = #{type}
+            </if>
+        ORDER BY
+            tbi.create_time DESC
+    </select>
+
+    <select id="unRefPage" resultType="com.sqx.domain.repository.domain.travel.TravelBaseInfoVo">
+        SELECT
+            tbi.*
+        FROM
+            travel_base_info tbi
+        WHERE
+          tbi.status = 1
+        AND NOT EXISTS (SELECT 1 FROM index_position_tour ipt WHERE ipt.index_position_id = #{param.indexPositionId} AND ipt.travel_base_id = tbi.id)
+    </select>
+
+    <select id="applyPage" resultType="com.sqx.domain.repository.domain.travel.BaseInfoApplyListVo$ApplyInfo">
+        SELECT
+            tai.*,
+            ttp.start_time,
+            ttp.end_time,
+            u.avatar,
+            u.phone,
+            u.sex,
+            so.order_num,
+            so.`status` as orderStatus,
+            so.consignee,
+            so.mobile,
+            so.pay_money as amount,
+            so.id as orderId
+        FROM
+            travel_apply_info tai
+        LEFT JOIN self_order so ON tai.order_id = so.id
+        LEFT JOIN travel_time_period ttp ON tai.time_period_id = ttp.id
+        LEFT JOIN tb_user u ON tai.user_id = u.user_id
+        WHERE
+            tai.base_info_id = #{param.baseInfoId}
+          and so.status not in (1, 5, 6, 7, 12)
+        <if test="param.orderNum != null and param.orderNum != ''">
+            and so.order_num like concat('%', #{param.orderNum} ,'%')
+        </if>
+        <if test="param.orderStatus != null">
+            and so.status = #{param.orderStatus}
+        </if>
+        <if test="param.timePeriodId != null">
+            and tai.time_period_id = #{param.timePeriodId}
+        </if>
+        <if test="param.applyName != null and param.applyName != ''">
+            and so.tai.user_name like concat('%', #{param.applyName} ,'%')
+        </if>
+        <if test="param.applyPhone != null and param.applyPhone != ''">
+            and so.tai.phone like concat('%', #{param.phone} ,'%')
+        </if>
+        <if test="param.userName != null and param.userName != ''">
+            and so.consignee like concat('%', #{param.userName} ,'%')
+        </if>
+        <if test="param.phone != null and param.phone != ''">
+            and so.mobile like concat('%', #{param.phone} ,'%')
+        </if>
+        <if test="param.isComment != null">
+            and so.is_comment = #{param.isComment}
+        </if>
+        ORDER BY tai.create_time DESC
+    </select>
+
+    <select id="applyList" resultType="com.sqx.domain.repository.domain.travel.BaseInfoApplyListVo$ApplyInfo">
+        SELECT
+            tai.*,
+            ttp.start_time,
+            ttp.end_time,
+            u.avatar,
+            u.phone,
+            u.sex,
+            so.order_num,
+            so.`status` as orderStatus,
+            so.consignee,
+            so.mobile,
+            so.pay_money as amount,
+            tbi.title
+        FROM
+            travel_apply_info tai
+        LEFT JOIN self_order so ON tai.order_id = so.id
+        LEFT JOIN travel_time_period ttp ON tai.time_period_id = ttp.id
+        LEFT JOIN tb_user u ON tai.user_id = u.user_id
+        LEFT JOIN travel_base_info tbi ON tai.base_info_id = tbi.id
+        WHERE
+            tai.base_info_id = #{param.baseInfoId}
+        and so.status not in (1, 5, 6, 7, 12)
+            <if test="param.orderNum != null and param.orderNum != ''">
+                and so.order_num like concat('%', #{param.orderNum} ,'%')
+            </if>
+            <if test="param.orderStatus != null">
+                and so.status = #{param.orderStatus}
+            </if>
+            <if test="param.timePeriodId != null">
+                and tai.id = #{param.timePeriodId}
+            </if>
+            <if test="param.applyName != null and param.applyName != ''">
+                and so.tai.user_name like concat('%', #{param.applyName} ,'%')
+            </if>
+            <if test="param.applyPhone != null and param.applyPhone != ''">
+                and so.tai.phone like concat('%', #{param.phone} ,'%')
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and so.consignee like concat('%', #{param.userName} ,'%')
+            </if>
+            <if test="param.phone != null and param.phone != ''">
+                and so.mobile like concat('%', #{param.phone} ,'%')
+            </if>
+        ORDER BY tai.create_time DESC
+    </select>
+</mapper>

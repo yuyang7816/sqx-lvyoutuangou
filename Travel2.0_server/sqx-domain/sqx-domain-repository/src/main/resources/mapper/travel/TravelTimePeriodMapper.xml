@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.domain.repository.mapper.travel.TravelTimePeriodMapper">
+
+    <resultMap id="BaseResultMap" type="com.sqx.domain.repository.entity.travel.TravelTimePeriod">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="baseInfoId" column="base_info_id" jdbcType="BIGINT"/>
+            <result property="startTime" column="start_time" jdbcType="TIMESTAMP"/>
+            <result property="endTime" column="end_time" jdbcType="TIMESTAMP"/>
+            <result property="status" column="status" jdbcType="TINYINT"/>
+            <result property="detailChart" column="detail_chart" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,base_info_id,start_time,
+        end_time,status,detail_chart
+    </sql>
+</mapper>

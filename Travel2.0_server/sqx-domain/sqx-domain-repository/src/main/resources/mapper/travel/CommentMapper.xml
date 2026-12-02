@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.domain.repository.mapper.travel.CommentMapper">
+    <select id="getTalkCommentList" resultType="com.sqx.domain.repository.domain.travel.CommentVo">
+        SELECT
+            c.*,
+            u.user_name,
+            u.avatar,
+            (SELECT count(*) FROM `good_comment` gc WHERE gc.comment_id = c.comment_id) as commentGoodNum
+        FROM
+            `comment` c
+        LEFT JOIN `tb_user` u ON c.user_id = u.user_id
+        WHERE c.target_id = #{talkId} and target_type = 1
+        order by c.create_time
+    </select>
+
+    <select id="listByFirmUserId" resultType="com.sqx.domain.repository.entity.travel.Comment">
+        SELECT
+            c.*
+        FROM
+            `comment` c
+        LEFT JOIN travel_base_info tbi ON c.target_id = tbi.id
+        LEFT JOIN travel_firm tf ON tbi.publisher_id = tf.user_id
+        WHERE
+            c.target_type = 2
+          AND tf.user_id = #{userId}
+    </select>
+</mapper>

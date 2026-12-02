@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.domain.repository.mapper.travel.TbCouponUserMapper">
+    <select id="list" resultType="com.sqx.domain.repository.domain.travel.TbCouponUserVo">
+        SELECT
+            cu.*,
+            u.user_name,
+            u.phone,
+            u.avatar
+        FROM
+            tb_coupon_user cu
+        LEFT JOIN tb_user u ON cu.user_id = u.user_id
+        <where>
+            <if test="param.userId != null">
+                and cu.user_id = #{param.userId}
+            </if>
+            <if test="param.couponName != null and param.couponName != ''">
+                and cu.coupon_name like concat('%', #{param.couponName} ,'%')
+            </if>
+            <if test="param.status != null">
+                and cu.status = #{param.status}
+            </if>
+            <if test="param.phone != null and param.phone != ''">
+                and u.phone like concat('%', #{param.phone} ,'%')
+            </if>
+        </where>
+        order by cu.create_time desc
+    </select>
+</mapper>

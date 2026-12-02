@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.domain.repository.mapper.travel.TbCouponMapper">
+    <select id="couponList" resultType="com.sqx.domain.repository.domain.travel.CouponVo">
+        SELECT
+            tc.*,
+            EXISTS (SELECT * FROM tb_coupon_user WHERE user_id = #{param.userId} AND coupon_id = tc.coupon_id) as isReceive
+        FROM
+            tb_coupon tc
+        <where>
+            <if test="param.couponType != null">
+                and tc.coupon_type = #{param.couponType}
+            </if>
+        </where>
+        ORDER BY tc.coupon_id DESC
+    </select>
+</mapper>

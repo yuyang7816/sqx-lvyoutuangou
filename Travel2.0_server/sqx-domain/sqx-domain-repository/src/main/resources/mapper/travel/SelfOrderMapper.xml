@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.domain.repository.mapper.travel.SelfOrderMapper">
+    <update id="autoVerify">
+        UPDATE self_order so
+        INNER JOIN travel_time_period ttp ON so.time_period_id = ttp.id
+        SET so.STATUS = 11,
+        so.verify_status = 1,
+        so.verify_time = NOW()
+        WHERE
+            so.STATUS = 2
+        AND NOW() > ttp.end_time
+    </update>
+
+    <select id="sum" resultType="java.math.BigDecimal">
+        SELECT
+        sum(pay_money)
+        FROM
+            self_order
+        WHERE
+        `status` NOT IN
+        <foreach collection="statusList" item="status" open="(" close=")" separator=",">
+            #{status}
+        </foreach>
+        AND create_time BETWEEN #{startTime} AND #{endTime}
+    </select>
+
+    <select id="adminPage" resultType="com.sqx.domain.repository.domain.travel.OrderAdminPageVo">
+        SELECT
+            so.*,
+            u.user_name,
+            u.avatar,
+            u.age,
+            u.sex,
+            tbi.title as baseInfoTitle,
+            tbi.tag,
+            tbi.departure_place,
+            tbi.assembly_place,
+            tbi.city_type,
+            tbi.city,
+            tf.`name` as firmName,
+            p.pay_time as payTime,
+            p.platform as payWay
+        FROM
+            self_order so
+        LEFT JOIN tb_user u ON so.user_id = u.user_id
+        LEFT JOIN travel_base_info tbi ON so.goods_id = tbi.id
+        LEFT JOIN travel_firm tf ON tbi.publisher_id = tf.user_id
+        left join pay_details p on so.order_num = p.order_no
+        <where>
+            <if test="param.userId != null">
+                and so.user_id = #{param.userId}
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name like concat('%', #{param.userName} ,'%')
+            </if>
+            <if test="param.phone != null and param.phone != ''">
+                and u.phone like concat('%', #{param.phone} ,'%')
+            </if>
+            <if test="param.orderNum != null and param.orderNum != ''">
+                and so.order_num like concat('%', #{param.orderNum} ,'%')
+            </if>
+            <if test="param.firmName != null and param.firmName != ''">
+                and tf.name like concat('%', #{param.firmName} ,'%')
+            </if>
+            <if test="param.baseInfoName != null and param.baseInfoName != ''">
+                and tbi.title like concat('%', #{param.baseInfoName} ,'%')
+            </if>
+            <if test="param.status != null">
+                and so.status = #{param.status}
+            </if>
+            <if test="param.startTime != null and param.endTime != null">
+                and so.create_time between #{param.startTime} and #{param.endTime}
+            </if>
+        </where>
+        ORDER BY so.create_time DESC
+    </select>
+
+    <select id="sumWaitSettleAmount" resultType="java.math.BigDecimal">
+        SELECT
+            SUM(so.pay_money)
+        FROM
+            self_order so
+        LEFT JOIN travel_base_info tbi ON so.goods_id = tbi.id
+        WHERE
+        tbi.publisher_id = #{userId}
+        AND so.verify_status = 1
+    </select>
+</mapper>

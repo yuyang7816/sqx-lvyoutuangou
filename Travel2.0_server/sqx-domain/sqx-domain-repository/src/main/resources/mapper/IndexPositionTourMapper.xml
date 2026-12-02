@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.travel.position.tour.db.mapper.IndexPositionTourMapper">
+
+    <select id="listPositionTour" resultType="com.sqx.domain.repository.domain.travel.TravelBaseInfoVo">
+        SELECT
+            tbi.*
+        FROM
+            index_position_tour ipt
+        LEFT JOIN travel_base_info tbi ON ipt.travel_base_id = tbi.id
+        where ipt.index_position_id = #{indexPositionId}
+    </select>
+
+    <select id="pageBaseInfo" resultType="com.sqx.domain.repository.domain.travel.PageBaseInfoVo">
+        SELECT
+            tbi.*
+        FROM
+            index_position_tour ipt
+        LEFT JOIN travel_base_info tbi ON ipt.travel_base_id = tbi.id
+        WHERE
+            ipt.index_position_id = #{param.indexPositionId}
+            <if test="param.status != null">
+                and tbi.status = #{param.status}
+            </if>
+    </select>
+</mapper>

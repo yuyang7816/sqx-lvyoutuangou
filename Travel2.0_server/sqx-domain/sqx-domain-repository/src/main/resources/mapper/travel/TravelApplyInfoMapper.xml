@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.domain.repository.mapper.travel.TravelApplyInfoMapper">
+    <select id="applys" resultType="com.sqx.domain.repository.domain.travel.ApplyInfoVo">
+        SELECT
+            tai.*,
+            tbi.`title`,
+            o.order_num,
+            u.phone,
+            ttp.start_time,
+            ttp.end_time
+        FROM
+            `travel_apply_info` tai
+        LEFT JOIN travel_base_info tbi ON tai.base_info_id = tbi.id
+        LEFT JOIN travel_time_period ttp ON tai.time_period_id = ttp.id
+        LEFT JOIN self_order o ON tai.order_id = o.id
+        LEFT JOIN tb_user u ON tai.user_id = u.user_id
+        where o.`status` IN (2, 10, 11)
+        <if test="param.userId != null">
+            and tai.user_id = #{param.userId}
+        </if>
+        <if test="param.userName != null and param.userName != ''">
+            and u.user_name like concat('%', #{param.userName}  ,'%')
+        </if>
+        <if test="param.phone != null and param.phone != ''">
+            and u.phone like concat('%', #{param.phone}  ,'%')
+        </if>
+        <if test="param.title != null and param.title != ''">
+            and tbi.title like concat('%', #{param.title} ,'%')
+        </if>
+        <if test="param.orderNum != null and param.orderNum != ''">
+            and o.order_num like concat('%', #{param.orderNum} ,'%')
+        </if>
+        ORDER BY tai.create_time DESC
+    </select>
+
+    <select id="countTourNum" resultType="java.lang.Long">
+        SELECT
+            count(*)
+        FROM
+            travel_apply_info tai
+        LEFT JOIN self_order so ON tai.order_id = so.id
+        WHERE
+            so.`status` IN (10, 11)
+          AND tai.base_info_id IN
+        <foreach collection="baseInfoIds" item="baseInfoId" open="(" close=")" separator=",">
+            #{baseInfoId}
+        </foreach>
+    </select>
+</mapper>

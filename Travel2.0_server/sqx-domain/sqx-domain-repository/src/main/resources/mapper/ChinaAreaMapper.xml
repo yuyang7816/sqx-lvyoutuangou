@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.travel.area.china.db.mapper.ChinaAreaMapper">
+
+    <select id="city" resultType="com.sqx.domain.repository.domain.travel.ChinaAreaVo">
+        SELECT
+            *
+        FROM
+            `china_area`
+        WHERE
+            LEVEL = 2
+        <if test="param.shortName != null and param.shortName != ''">
+            and short_name like concat('%', #{param.shortName}, '%')
+        </if>
+    </select>
+</mapper>

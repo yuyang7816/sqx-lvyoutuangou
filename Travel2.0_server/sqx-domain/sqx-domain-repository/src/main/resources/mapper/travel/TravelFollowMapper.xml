@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.domain.repository.mapper.travel.TravelFollowMapper">
+    <select id="followPage" resultType="com.sqx.domain.repository.entity.travel.TravelTalk">
+        SELECT
+            tt.*
+        FROM
+            travel_follow tf
+        RIGHT JOIN travel_talk tt ON tf.by_user_id = tt.user_id
+        WHERE
+            tf.user_id = #{userId}
+        order by tf.create_time desc
+    </select>
+</mapper>

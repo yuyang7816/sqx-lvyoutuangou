@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.domain.repository.mapper.travel.TravelTalkMapper">
+    <update id="incrPopularValue">
+        update travel_talk set popular_value = popular_value + 1
+    </update>
+    <select id="pageAdmin" resultType="com.sqx.domain.repository.domain.travel.TravelTalkInfoVo">
+        SELECT
+            tt.*,
+            u.user_name,
+            u.avatar as userAvatar
+        FROM
+            travel_talk tt
+        LEFT JOIN tb_user u ON tt.user_id = u.user_id
+        <where>
+            <if test="param.userId != null">
+                and tt.user_id = #{param.userId}
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name like concat('%', #{param.userName} ,'%')
+            </if>
+            <if test="param.status != null">
+                and tt.status = #{param.status}
+            </if>
+            <if test="param.city != null and param.city != ''">
+                and tt.city like concat('%', #{param.city},'%')
+            </if>
+            <if test="param.isRecommend != null">
+                and tt.is_recommend = #{param.isRecommend}
+            </if>
+            <if test="param.baseInfoId != null">
+                and tt.base_info_id = #{param.baseInfoId}
+            </if>
+        </where>
+        ORDER BY tt.create_time DESC
+    </select>
+
+    <select id="pageInfo" resultType="com.sqx.domain.repository.entity.travel.TravelTalk">
+        SELECT
+            tt.*
+        FROM
+            travel_talk tt
+        LEFT JOIN travel_base_info tbi ON tt.base_info_id = tbi.id
+        WHERE tt.deleted = 0
+        <if test="param.city != null and param.city != ''">
+            and tbi.city like concat('%', #{param.city} ,'%')
+        </if>
+        <if test="param.userId != null">
+            and tt.user_id = #{param.userId}
+        </if>
+        <if test="param.isRecommend != null">
+            and tt.is_recommend = #{param.isRecommend}
+        </if>
+        <if test="param.baseInfoId != null">
+            and tt.base_info_id = #{param.baseInfoId}
+        </if>
+        order by tt.create_time desc
+    </select>
+</mapper>

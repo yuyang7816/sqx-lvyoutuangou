@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.travel.referral.commission.db.mapper.ReferralCommissionMapper">
+
+    <select id="sumUserCommission" resultType="java.math.BigDecimal">
+        SELECT
+            sum(amount)
+        FROM
+            referral_commission
+        WHERE
+            user_id = #{userId}
+    </select>
+    <select id="referralList" resultType="com.sqx.travel.referral.commission.domain.vo.ReferralListVo">
+        SELECT
+            sum(rc.amount) as amount,
+            u.user_name,
+            u.avatar
+        FROM
+            referral_commission rc
+        LEFT JOIN self_order go ON rc.order_id = go.id
+        LEFT JOIN tb_user u ON u.user_id = go.user_id
+        where rc.user_id = #{userId}
+        GROUP BY rc.user_id
+        ORDER BY amount
+    </select>
+</mapper>

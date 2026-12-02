@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.travel.sign.record.db.mapper.SignInRecordMapper">
+
+    <select id="pageInfo" resultType="com.sqx.travel.sign.record.domain.vo.SignInRecordVo">
+        SELECT
+            sir.*,
+            u.user_name,
+            u.phone,
+            u.avatar
+        FROM
+            sign_in_record sir
+        LEFT JOIN tb_user u ON sir.user_id = u.user_id
+        <where>
+            <if test="param.userName != null and param.userName != ''">
+                and u.user_name like concat('%', #{param.userName} ,'%')
+            </if>
+            <if test="param.userId != null">
+                and sir.user_id = #{param.userId}
+            </if>
+        </where>
+        ORDER BY sir.create_time DESC
+    </select>
+</mapper>

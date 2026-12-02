@@ -1,0 +1,46 @@
+/**
+ *自定义ui库样式
+ * 主要是elementui的默认样式的修改
+ */
+:root {
+    color: rgb(133, 191, 250);
+    --el-color-primary-rgb: 83, 64, 255 !important;
+    --el-color-primary: #4f9dec !important; 
+    --el-color-primary-light-1: hsla(210, 92%, 75%, 0.9) !important;
+    --el-color-primary-light-2: hwb(210 52% 2% / 0.8) !important;
+    --el-color-primary-light-3: rgba(133, 191, 250, 0.7) !important;
+    --el-color-primary-light-4: rgba(133, 191, 250, 0.6) !important;
+    --el-color-primary-light-5: rgba(133, 191, 250, 0.5) !important;
+    --el-color-primary-light-6: rgba(133, 191, 250, 0.4) !important;
+    --el-color-primary-light-7: rgba(133, 191, 250, 0.3) !important;
+    --el-color-primary-light-8: rgba(83, 64, 255, 0.2) !important;
+    --el-color-primary-light-9: rgba(83, 64, 255, 0.1) !important;
+    --el-color-primary-dark-2: #4839ce !important;
+    --el-box-shadow:0px 0px 20px 0px rgba(179, 177, 177, 0.36), 0px 0px 20px rgba(179, 176, 176, 0.72)!important;
+    // --el-text-color-regular: #525457!important;
+    // --el-text-color-primary: #525457!important;
+    // // --el-table-tr-bg-color:#fff!important;
+    // --el-bg-color:#fff!important;
+    // --el-fill-color-light: hsla(0, 0%, 70%, 0.9) !important;
+    // --el-color-success-light-8: hsla(0, 0%, 70%, 0.9) !important;
+    // --el-color-success-light-9: hsla(100, 45%, 49%, 0.9) !important;
+    // --el-color-success: #fff!important;
+    // --el-bg-color-overlay: #fff!important;
+    // // --el-border-color-lighter: #525457!important;
+    // --bt-box-shadow: 0 1px 2px rgba(122, 121, 121, 0.9), 0 0px 2px rgba(122, 121, 121, 0.9)!important;
+    // --bt-box-shadow-1: 0 1px 2px rgba(122, 121, 121, 0.9), 0 0px 2px rgba(122, 121, 121, 0.9)!important;
+    // --box-shadow-2: 0 1px 0 hsl(0 calc(1 * 0%) 0.8% / 0.2), 0 1.5px 0 hsl(240 calc(1 * 7.7%) 2.5% / 0.05), 0 2px 0 hsl(0 calc(1 * 0%) 0.8% / 0.05)!important;
+}
+.el-scrollbar {
+    .el-scrollbar__bar {
+        border-radius: 2px !important;
+        .el-scrollbar__thumb {
+            background-color: rgba(139, 139, 139, 0.753) !important;
+            opacity: 1 !important;
+        }
+    }
+}
+.el-message {
+    border-radius: 999px !important;
+    box-shadow: var(--bt-box-shadow-1);
+}
